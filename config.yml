@@ -24,8 +24,8 @@ menu:
         - name: Data
           url: data/
           weight: 4 
-        - name: Blog
-          url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
+        - name: Old Blog
+          url: https://rb-gitarchive.github.io/
           weight: 6
 
 params:
@@ -81,20 +81,20 @@ params:
           url: cv.pdf
         - name: Email
           url: mailto:user@gmail.com
-        - name: Zoom
-          url: https://www.zoom.us/my/user
-        - name: Location
-          url: location/
-        - name: Office Hours
-          url: officehours/
+        # - name: Zoom
+        #   url: https://www.zoom.us/my/user
+        # - name: Location
+        #   url: location/
+        # - name: Office Hours
+        #   url: officehours/
         - name: Google Scholar
           url: https://scholar.google.com/citations?user=user
         - name: GitHub
-          url: https://github.com/user
-        - name: YouTube
-          url: https://www.youtube.com/@user
-        - name: Substack
-          url: https://user.substack.com
+          url: https://github.com/RedBowtie
+        # - name: YouTube
+        #   url: https://www.youtube.com/@user
+        # - name: Substack
+        #   url: https://user.substack.com
         # - name: Twitter
         #   url: https://x.com/user
         # - name: Bluesky

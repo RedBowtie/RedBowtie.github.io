@@ -95,10 +95,10 @@ params:
           url: https://www.youtube.com/@user
         - name: Substack
           url: https://user.substack.com
-        - name: Twitter
-          url: https://x.com/user
-        - name: Bluesky
-          url: https://bsky.app/profile/user.bsky.social
+        # - name: Twitter
+        #   url: https://x.com/user
+        # - name: Bluesky
+        #   url: https://bsky.app/profile/user.bsky.social
 
     assets:
         disableScrollBarStyle: true

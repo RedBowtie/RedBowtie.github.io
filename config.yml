@@ -12,21 +12,24 @@ taxonomies:
 
 menu:
     main:
-        - name: Books
+        - name: Projects
           url: books/
-          weight: 5 
+          weight: 1
         - name: Papers
           url: papers/
           weight: 2
+        # - name: Books
+        #   url: books/
+        #   weight: 5 
         - name: Courses
           url: courses/
           weight: 3
-        - name: Data
-          url: data/
-          weight: 4 
-        - name: Old Blog
-          url: https://rb-gitarchive.github.io/
-          weight: 6
+        - name: Posts
+          url: posts/
+          weight: 4
+        - name: Archive
+          url: archive/
+          weight: 5 
 
 params:
     description: "This website hosts Moritz-Maria von Igelfeld's research papers, books, course materials, data, curriculum vitae, and contact information."
@@ -61,14 +64,22 @@ params:
           imageWidth: 160
           imageHeight: 160
           buttons:
+            - name: Recent News
+              url: archive/
+            - name: CV
+              url: cv.pdf
+            - name: Projects
+              url: projects/
             - name: Papers
               url: papers/
-            - name: Data
-              url: data/
-            - name: Books
-              url: books/
+            # - name: Data
+            #   url: data/
+            # - name: Books
+            #   url: books/
             - name: Courses
               url: courses/
+            - name: Posts
+              url: posts/
             - name: Tags
               url: tags/
             - name: Archive
@@ -77,10 +88,10 @@ params:
               url: https://rb-gitarchive.github.io/
 
     socialIcons:
-        - name: CV
-          url: cv.pdf
+    #     - name: CV
+    #       url: cv.pdf
         - name: Email
-          url: mailto:user@gmail.com
+          url: mailto:jli500@jhu.edu
         # - name: Zoom
         #   url: https://www.zoom.us/my/user
         # - name: Location
@@ -106,7 +117,7 @@ params:
         hiddenInList: false
         hiddenInSingle: true
     label:
-      text: Moritz-Maria von Igelfeld
+      text: Label Test
       icon: favicon.ico
       iconHeight: 18
 

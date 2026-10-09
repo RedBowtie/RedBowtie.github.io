@@ -64,8 +64,8 @@ params:
           imageWidth: 160
           imageHeight: 160
           buttons:
-            - name: Recent News
-              url: archive/
+            # - name: Recent News
+            #   url: archive/
             - name: CV
               url: cv.pdf
             - name: Projects

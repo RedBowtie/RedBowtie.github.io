@@ -1,6 +1,7 @@
 ---
 title: "Paper Title (less than 70 characters)" 
 date: 2012-06-01
+venue: "Conference or journal name and year"
 url: /paper/
 aliases: 
     - /old_url.html

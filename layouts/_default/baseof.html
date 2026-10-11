@@ -13,6 +13,9 @@
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) -}}
 {{- print "list" -}}
 {{- end -}}
+{{- if and (eq .Kind "section") (eq .Section "papers") -}}
+{{- print " papers-list" -}}
+{{- end -}}
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}

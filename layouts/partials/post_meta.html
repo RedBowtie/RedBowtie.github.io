@@ -1,6 +1,15 @@
+{{- $page := . }}
+{{- $venue := "" }}
+{{- if reflect.IsMap . }}
+{{- $page = .page }}
+{{- $venue = .venue }}
+{{- end }}
+{{- with $page }}
 {{- $scratch := newScratch }}
 
-{{- if not .Date.IsZero -}}
+{{- if $venue -}}
+{{- $scratch.Add "meta" (slice ($venue | htmlEscape)) }}
+{{- else if not .Date.IsZero -}}
 {{- $scratch.Add "meta" (slice (printf "<span title='%s'>%s</span>" (.Date) (.Date | time.Format (default "January 2, 2006" site.Params.DateFormat)))) }}
 {{- end }}
 
@@ -20,4 +29,5 @@
 
 {{- with ($scratch.Get "meta") }}
 {{- delimit . "&nbsp;&middot;&nbsp;" | safeHTML -}}
+{{- end -}}
 {{- end -}}

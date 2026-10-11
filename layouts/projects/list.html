@@ -1,0 +1,51 @@
+{{- define "main" }}
+<div class="projects-overview">
+  {{- with .Content }}
+  <div class="post-content">{{ . }}</div>
+  {{- end }}
+
+  {{- /* Papers can opt into this overview without a duplicate project page. */}}
+  {{- $linkedPapers := where (where site.RegularPages "Section" "papers") "Params.projectGroup" "research" }}
+  {{- $projects := union .RegularPagesRecursive $linkedPapers }}
+  {{- $groups := slice
+      (dict "key" "research" "title" "Research" "description" "Academic projects, including work with published papers.")
+      (dict "key" "personal" "title" "Personal" "description" "Everyday repairs, experiments, and things I enjoy making.")
+      (dict "key" "other" "title" "Other projects" "description" "More work and experiments.") }}
+
+  {{- range $groups }}
+    {{- $group := . }}
+    {{- $entries := where $projects "Params.projectGroup" $group.key }}
+    {{- if eq $group.key "other" }}
+      {{- $entries = where $projects "Params.projectGroup" "not in" (slice "research" "personal") }}
+    {{- end }}
+    {{- with $entries }}
+    <section class="project-group" aria-labelledby="projects-{{ $group.key }}">
+      <header class="project-group-header">
+        <h2 id="projects-{{ $group.key }}">{{ $group.title }} <span class="project-count">{{ len . }}</span></h2>
+        <p>{{ $group.description }}</p>
+      </header>
+      {{- range .ByDate.Reverse }}
+      {{- $hidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+      {{- $hasCover := and .Params.cover.image (not $hidden) }}
+      <article class="project-row{{ if $hasCover }} project-row-with-cover{{ end }}">
+        {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $hidden) }}
+        <div class="project-details">
+          <h3><a href="{{ .RelPermalink }}">{{ .Params.projectTitle | default .Title }}</a></h3>
+          {{- if not (.Param "hideSummary") }}
+          <p class="project-summary">{{ .Summary | plainify | htmlUnescape }}</p>
+          {{- end }}
+          {{- if eq .Section "papers" }}
+          <p class="project-meta">Paper{{ with .Params.venue }} · {{ . }}{{ end }}</p>
+          {{- else }}
+          {{- with .Params.projectStatus }}
+          <p class="project-meta">{{ . }}</p>
+          {{- end }}
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </section>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

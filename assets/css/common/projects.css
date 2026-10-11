@@ -1,0 +1,92 @@
+/* Only the Projects overview uses these styles. */
+.projects-overview .project-group-header p {
+    margin-top: 6px;
+    color: var(--secondary);
+    font-size: var(--entrysize);
+    line-height: var(--lineheight);
+}
+
+.projects-overview .project-group + .project-group {
+    margin-top: 32px;
+}
+
+.projects-overview .project-group-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tertiary);
+}
+
+.projects-overview .project-group-header h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.projects-overview .project-count {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.projects-overview .project-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.projects-overview .project-row-with-cover {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.projects-overview .entry-cover {
+    margin: 0;
+}
+
+.projects-overview .entry-cover img {
+    max-height: 80px;
+    object-fit: contain;
+}
+
+.projects-overview .project-details h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: var(--lineheight);
+}
+
+.projects-overview .project-details a:hover {
+    color: var(--darkcolor);
+    text-decoration: underline;
+}
+
+.projects-overview .project-details a:focus-visible {
+    outline: 2px solid var(--darkcolor);
+    outline-offset: 4px;
+}
+
+.projects-overview .project-summary {
+    margin: 6px 0;
+    color: var(--secondary);
+    font-size: var(--entrysize);
+    line-height: var(--lineheight);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.projects-overview .project-meta {
+    margin-top: 6px;
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+@media screen and (max-width: 480px) {
+    .projects-overview .project-row-with-cover {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 12px;
+    }
+}

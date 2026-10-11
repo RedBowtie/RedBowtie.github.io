@@ -48,8 +48,16 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
+{{- $isPaperList := and (eq $.Kind "section") (eq $.Section "papers") (eq .Section "papers") }}
+{{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+{{- if $isPaperList }}
+{{- $class = printf "%s paper-entry" $class }}
+{{- if and .Params.cover.image (not $isHidden) }}
+{{- $class = printf "%s paper-entry-with-cover" $class }}
+{{- end }}
+{{- end }}
+
 <article class="{{ $class }}">
-  {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
     <h2 class="entry-hint-parent">
@@ -71,7 +79,11 @@
   {{- end }}
   {{- if not (.Param "hideMeta") }}
   <footer class="entry-footer">
+    {{- if $isPaperList }}
+    {{- partial "post_meta.html" (dict "page" . "venue" (.Params.venue | default "")) -}}
+    {{- else }}
     {{- partial "post_meta.html" . -}}
+    {{- end }}
   </footer>
   {{- end }}
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>

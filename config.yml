@@ -13,7 +13,7 @@ taxonomies:
 menu:
     main:
         - name: Projects
-          url: books/
+          url: projects/
           weight: 1
         - name: Papers
           url: papers/
@@ -27,9 +27,12 @@ menu:
         - name: Posts
           url: posts/
           weight: 4
+        - name: Tags
+          url: tags/
+          weight: 5 
         - name: Archive
           url: archive/
-          weight: 5 
+          weight: 6 
 
 params:
     description: "This website hosts Moritz-Maria von Igelfeld's research papers, books, course materials, data, curriculum vitae, and contact information."
@@ -117,7 +120,7 @@ params:
         hiddenInList: false
         hiddenInSingle: true
     label:
-      text: Label Test
+      text: Edzel
       icon: favicon.ico
       iconHeight: 18
 

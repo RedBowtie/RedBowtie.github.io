@@ -6,6 +6,7 @@
 
   {{- /* Papers can opt into this overview without a duplicate project page. */}}
   {{- $linkedPapers := where (where site.RegularPages "Section" "papers") "Params.projectGroup" "research" }}
+  {{- $previewLimit := 5 }}
   {{- $projects := union .RegularPagesRecursive $linkedPapers }}
   {{- $groups := slice
       (dict "key" "research" "title" "Research" "description" "Academic projects, including work with published papers.")
@@ -24,25 +25,20 @@
         <h2 id="projects-{{ $group.key }}">{{ $group.title }} <span class="project-count">{{ len . }}</span></h2>
         <p>{{ $group.description }}</p>
       </header>
-      {{- range .ByDate.Reverse }}
-      {{- $hidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
-      {{- $hasCover := and .Params.cover.image (not $hidden) }}
-      <article class="project-row{{ if $hasCover }} project-row-with-cover{{ end }}">
-        {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $hidden) }}
-        <div class="project-details">
-          <h3><a href="{{ .RelPermalink }}">{{ .Params.projectTitle | default .Title }}</a></h3>
-          {{- if not (.Param "hideSummary") }}
-          <p class="project-summary">{{ .Summary | plainify | htmlUnescape }}</p>
-          {{- end }}
-          {{- if eq .Section "papers" }}
-          <p class="project-meta">Paper{{ with .Params.venue }} · {{ . }}{{ end }}</p>
-          {{- else }}
-          {{- with .Params.projectStatus }}
-          <p class="project-meta">{{ . }}</p>
-          {{- end }}
-          {{- end }}
-        </div>
-      </article>
+      {{- $sorted := .ByDate.Reverse }}
+      {{- range first $previewLimit $sorted }}
+        {{- partial "project_entry.html" . }}
+      {{- end }}
+      {{- if gt (len $sorted) $previewLimit }}
+      <details class="project-more">
+        <summary>
+          <span class="project-show-more">Show more ({{ sub (len $sorted) $previewLimit }})</span>
+          <span class="project-show-less">Show less</span>
+        </summary>
+        {{- range after $previewLimit $sorted }}
+          {{- partial "project_entry.html" . }}
+        {{- end }}
+      </details>
       {{- end }}
     </section>
     {{- end }}

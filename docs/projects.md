@@ -28,3 +28,5 @@ This adds an entry to the Projects overview that links directly to the paper pag
 If you later create a dedicated project page for that work, remove `projectGroup` and `projectTitle` from the paper to avoid listing the same work twice. Link the two pages from their content instead.
 
 The grouped layout and compact rows apply only to the Projects overview. Research and personal groups appear only when they contain entries.
+
+Each group initially shows its five newest entries. When there are more, **Show more** expands the remaining entries in that group; **Show less** collapses them again. The number next to the group heading counts all its entries, including collapsed ones. Groups with five or fewer entries have no expansion control. This works without JavaScript.

@@ -47,7 +47,11 @@
 }
 
 .projects-overview .entry-cover img {
+    display: block;
+    width: auto;
+    max-width: 100%;
     max-height: 80px;
+    margin-inline: auto;
     object-fit: contain;
 }
 
@@ -82,6 +86,32 @@
     margin-top: 6px;
     color: var(--secondary);
     font-size: 13px;
+}
+
+.projects-overview .project-more > summary {
+    width: fit-content;
+    padding: 12px 0;
+    color: var(--primary);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.projects-overview .project-more > summary:hover {
+    color: var(--darkcolor);
+}
+
+.projects-overview .project-more > summary:focus-visible {
+    outline: 2px solid var(--darkcolor);
+    outline-offset: 4px;
+}
+
+.projects-overview .project-show-less,
+.projects-overview .project-more[open] .project-show-more {
+    display: none;
+}
+
+.projects-overview .project-more[open] .project-show-less {
+    display: inline;
 }
 
 @media screen and (max-width: 480px) {

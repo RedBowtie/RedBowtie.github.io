@@ -1,0 +1,18 @@
+{{- $hidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+{{- $hasCover := and .Params.cover.image (not $hidden) }}
+<article class="project-row{{ if $hasCover }} project-row-with-cover{{ end }}">
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $hidden) }}
+  <div class="project-details">
+    <h3><a href="{{ .RelPermalink }}">{{ .Params.projectTitle | default .Title }}</a></h3>
+    {{- if not (.Param "hideSummary") }}
+    <p class="project-summary">{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time> · {{ end }}{{ .Summary | plainify | htmlUnescape }}</p>
+    {{- end }}
+    {{- if eq .Section "papers" }}
+    <p class="project-meta">Paper{{ with .Params.venue }} · {{ . }}{{ end }}</p>
+    {{- else }}
+    {{- with .Params.projectStatus }}
+    <p class="project-meta">{{ . }}</p>
+    {{- end }}
+    {{- end }}
+  </div>
+</article>

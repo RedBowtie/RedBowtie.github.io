@@ -35,7 +35,7 @@ menu:
           weight: 6 
 
 params:
-    description: "This website hosts Moritz-Maria von Igelfeld's research papers, books, course materials, data, curriculum vitae, and contact information."
+    description: "This website hosts Edzel's research papers, projects, courses, posts."
     author: Edzel Li
     # googleAnalyticsID: G-XXXXX
     DateFormat: January 2006
@@ -50,7 +50,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: [books, courses, papers, data]
+    MainSections: [projects, courses, papers, posts]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -62,7 +62,7 @@ params:
           enabled: true
           title: Edzel (Jiacheng) Li
           # subtitle: "I am a Professor in the Institute of Romance Philology at the University of Regensburg, Germany. My research focuses on Portuguese irregular verbs. I was a doctoral student of Professor Dr Dieter Vogelsang in Munich, and later a second assistant of Professor Walter Schoeffler-Henschell at the University of Wiesbaden."
-          subtitle: "The blog is under construction. For most other information please refer to old blog link."
+          subtitle: "The blog is under construction. But it already got something now."
           imageUrl: picture.jpeg
           imageWidth: 160
           imageHeight: 160

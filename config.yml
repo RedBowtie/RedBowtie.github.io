@@ -81,10 +81,10 @@ params:
             #   url: books/
             - name: Courses
               url: courses/
-            - name: Posts
-              url: posts/
-            - name: Tags
-              url: tags/
+            # - name: Posts
+            #   url: posts/
+            # - name: Tags
+            #   url: tags/
             - name: Archive
               url: archive/
             - name: Old Blog
